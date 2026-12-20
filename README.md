@@ -50,6 +50,22 @@ images:
   jour: /local/village/jour.jpg
 ```
 
+## Musique de Noël
+
+Tu peux ajouter une musique de fond. Elle ne démarre pas toute seule (les navigateurs et l'application Home Assistant l'interdisent) : un bouton 🔇 / 🔊 apparaît en bas à droite, au-dessus du bouton plein écran. Appuie dessus pour lancer ou couper la musique. Quand elle joue, un curseur de volume apparaît au-dessus du bouton.
+
+1. Choisis une musique dont tu as le droit de te servir (libre de droits ou à toi) : la carte n'en contient aucune.
+2. Mets le fichier (mp3, ogg ou wav) dans le dossier `/config/www` de Home Assistant.
+3. Indique son adresse dans la carte :
+
+```yaml
+music: /local/noel.mp3
+music_volume: 40          # volume de départ, de 0 à 100 (40 par défaut)
+music_noel_only: true     # true : le bouton n'apparaît que du 1er décembre au 6 janvier
+```
+
+La musique tourne en boucle. Le volume et l'état (allumée ou coupée) sont mémorisés sur l'appareil, mais au rechargement de la page il faut un premier toucher sur la carte pour qu'elle reprenne. Sur un écran mural, le son peut se couper quand l'écran se met en veille.
+
 ## Déplacer les tuiles
 
 Appuie longtemps (une demi-seconde) sur une tuile, puis fais-la glisser : elle se range d'elle-même sur la grille. Une case jaune montre où elle va se poser.
