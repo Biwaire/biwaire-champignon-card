@@ -8,6 +8,18 @@ La carte reprend tout le fonctionnement de la **Biwaire Maison Card** : mêmes t
 
 ✍️ Carte créée par Damien (Biwaire).
 
+## Nouveautés 1.6.0
+
+![Tuiles : lumières, cartes liées](images/apercu-nouveautes-1.6.jpg)
+
+- **Barre de tuiles comme la Système Solaire** : une seule ligne, flèches pour faire défiler, bouton menu pour les lumières et prises, appui long puis glisser pour changer l'ordre ou poser une tuile où tu veux.
+- **Tuiles à cacher** : coche dans l'éditeur celles dont tu n'as pas besoin.
+- **Lumières et prises** : une tuile pour tout allumer, éteindre, régler la luminosité et la couleur.
+- **Cartes liées** : des tuiles qui ouvrent une autre carte sans quitter celle-ci.
+- **Transparence** des tuiles réglable.
+
+👥 Groupe Facebook : [Cartes Home Assistant et entraide Biwaire & Tazzdel](https://www.facebook.com/share/g/1CZotd3ZxV/)
+
 ## Installation
 
 **Home Assistant 2026.11 ou plus récent** : Paramètres → Marketplace → Ajouter depuis un lien → `https://github.com/Biwaire/biwaire-village-champignon-card`.
@@ -68,41 +80,12 @@ La musique tourne en boucle. Le volume et l'état (allumée ou coupée) sont mé
 
 ## Déplacer les tuiles
 
-Appuie longtemps (une demi-seconde) sur une tuile, puis fais-la glisser : elle se range d'elle-même sur la grille. Une case jaune montre où elle va se poser.
+Appui long sur une tuile puis glisser :
 
-- **En haut** : à côté ou **en dessous** d'une autre tuile, pour libérer par exemple les ailes du moulin.
-- **En bas** : dépose-la dans la moitié basse de l'écran, à droite de la carte Batteries, tu peux les ranger une par une, côte à côte ou sur deux lignes.
-- Si tu déposes une tuile sur une autre, elles échangent leur place.
+- **dans la ligne du haut**, elle va à la place visée (les deux tuiles s'échangent si elle est occupée) ;
+- **ailleurs sur l'image**, elle reste où tu la poses.
 
-Ta disposition est mémorisée sur l'appareil. Le bouton ↺ (à côté du bouton plein écran) remet tout à sa place d'origine. Pour désactiver le déplacement :
-
-```yaml
-move_tiles: false
-```
-
-### Les voitures (jusqu'à 3)
-
-```yaml
-entities:
-  ev: sensor.xxx_puissance_borne
-  ev_soc: sensor.xxx_voiture_batterie
-  ev_range: sensor.xxx_voiture_autonomie
-car2:
-  name: Voiture 2
-  soc: sensor.xxx_voiture2_batterie
-  range: sensor.xxx_voiture2_autonomie
-car3:
-  name: Voiture 3
-  soc: sensor.xxx_voiture3_batterie
-```
-
-### La carte Batteries du bas
-
-En bas à gauche, une carte sombre affiche le niveau et la puissance de chaque batterie. Touche-la pour ouvrir son panneau détaillé. Pour la masquer :
-
-```yaml
-bottom_cards: false
-```
+Les autres tuiles ne bougent pas : la place quittée reste vide, par exemple devant les ailes du moulin. Le bouton ↺ remet tout en place. La position est enregistrée sur chaque appareil.
 
 ## Licence
 
